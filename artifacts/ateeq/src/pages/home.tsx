@@ -1,60 +1,100 @@
-import { useGetFeaturedProducts, useGetStoreSummary } from "@workspace/api-client-react";
+import { useGetFeaturedProducts } from "@workspace/api-client-react";
 import { ProductCard } from "@/components/product-card";
+import { Logo } from "@/components/logo";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
+import { useLang } from "@/contexts/language";
 
 export default function Home() {
-  const { data: featuredProducts, isLoading: productsLoading } = useGetFeaturedProducts();
-  const { data: summary, isLoading: summaryLoading } = useGetStoreSummary();
+  const { data: featuredProducts, isLoading } = useGetFeaturedProducts();
+  const { t } = useLang();
+
+  const heroImages = featuredProducts?.slice(0, 4) ?? [];
 
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex flex-col items-center justify-center bg-background px-4 overflow-hidden">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="text-center z-10 flex flex-col items-center"
-        >
-          <h1 className="font-serif text-[6rem] md:text-[10rem] lg:text-[12rem] text-foreground leading-none mb-4">
-            عتيق
-          </h1>
-          <p className="font-sans text-sm md:text-base tracking-[0.5em] md:tracking-[0.8em] uppercase text-muted-foreground mb-12">
-            Ateeq
-          </p>
-          <div className="w-[1px] h-24 bg-border mb-12"></div>
-          <p className="font-serif text-xl md:text-2xl text-foreground/80 max-w-2xl text-center leading-relaxed">
-            {summaryLoading ? "..." : summary?.taglineAr || "تحف فنية تروي قصصاً من عبق التاريخ المصري"}
-          </p>
-          <p className="font-sans text-sm text-muted-foreground mt-4 max-w-xl text-center uppercase tracking-widest leading-loose">
-            {summaryLoading ? "..." : summary?.tagline || "Art pieces that tell stories from the fragrance of Egyptian history"}
-          </p>
-          <Link href="/catalog" className="mt-16 inline-flex items-center justify-center border border-foreground/20 px-8 py-4 text-sm uppercase tracking-widest hover:bg-foreground hover:text-background transition-all duration-500">
-            استكشف المجموعة <span className="ml-3 text-[0.65rem] opacity-70">Explore Collection</span>
-          </Link>
-        </motion.div>
+      <section className="relative min-h-[90vh] flex flex-col lg:flex-row overflow-hidden bg-background">
+        {/* Left: Wordmark + CTA */}
+        <div className="flex-1 flex flex-col items-center justify-center px-8 py-20 lg:py-0 z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="flex flex-col items-center text-center"
+          >
+            <Logo size="xl" className="mb-10" />
+            <div className="w-8 h-[1px] bg-border mb-10"></div>
+            <p className="font-serif text-xl md:text-2xl text-foreground/80 max-w-sm leading-relaxed mb-3">
+              {t.hero_tagline}
+            </p>
+            <p className="font-sans text-xs text-muted-foreground uppercase tracking-[0.25em] max-w-xs text-center leading-loose mb-12">
+              {t.hero_tagline_sub}
+            </p>
+            <Link
+              href="/catalog"
+              className="inline-flex items-center justify-center border border-foreground/30 px-10 py-4 font-sans text-xs uppercase tracking-[0.25em] hover:bg-foreground hover:text-background transition-all duration-500"
+            >
+              {t.hero_cta}
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Right: Product image grid */}
+        <div className="w-full lg:w-[50%] xl:w-[55%] flex-shrink-0 relative min-h-[50vh] lg:min-h-0">
+          {isLoading ? (
+            <div className="w-full h-full bg-muted animate-pulse" />
+          ) : heroImages.length > 0 ? (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.2, delay: 0.3 }}
+              className="grid grid-cols-2 h-full"
+            >
+              {heroImages.slice(0, 4).map((product, i) => (
+                <Link key={product.id} href={`/product/${product.id}`} className="relative overflow-hidden group bg-muted">
+                  <img
+                    src={product.images?.[0] ?? ""}
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    style={{ minHeight: "220px" }}
+                  />
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-500" />
+                  {i === 0 && (
+                    <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      <p className="font-serif text-white text-sm leading-snug">{t.product_name(product)}</p>
+                    </div>
+                  )}
+                </Link>
+              ))}
+            </motion.div>
+          ) : (
+            <div className="w-full h-full" style={{ background: "hsl(40 20% 92%)" }} />
+          )}
+        </div>
       </section>
 
       {/* Featured Products */}
       <section className="py-32 px-4 md:px-8 max-w-[1600px] mx-auto w-full">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-border pb-8">
           <div>
-            <h2 className="font-serif text-4xl text-foreground mb-2">المجموعة المختارة</h2>
-            <p className="font-sans text-xs uppercase tracking-widest text-muted-foreground">Curated Selection</p>
+            <h2 className="font-serif text-4xl text-foreground mb-2">{t.featured_title}</h2>
           </div>
-          <Link href="/catalog" className="text-sm uppercase tracking-widest border-b border-transparent hover:border-foreground transition-colors pb-1 flex items-center gap-2">
-            عرض الكل <span className="text-[0.65rem] opacity-70">View All</span>
+          <Link
+            href="/catalog"
+            className="font-sans text-xs uppercase tracking-[0.2em] border-b border-transparent hover:border-foreground transition-colors pb-1"
+          >
+            {t.view_all}
           </Link>
         </div>
 
-        {productsLoading ? (
+        {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             {[1, 2, 3].map((i) => (
               <div key={i} className="animate-pulse flex flex-col gap-4">
-                <div className="aspect-[4/5] bg-muted w-full"></div>
-                <div className="h-6 bg-muted w-3/4 mx-auto"></div>
-                <div className="h-4 bg-muted w-1/2 mx-auto"></div>
+                <div className="aspect-[4/5] bg-muted w-full" />
+                <div className="h-5 bg-muted w-3/4 mx-auto" />
+                <div className="h-4 bg-muted w-1/2 mx-auto" />
               </div>
             ))}
           </div>
@@ -65,8 +105,8 @@ export default function Home() {
                 key={product.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: index * 0.08 }}
               >
                 <ProductCard product={product} />
               </motion.div>
@@ -78,20 +118,13 @@ export default function Home() {
       {/* Brand Story */}
       <section className="py-32 bg-foreground text-background">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-            <h2 className="font-serif text-4xl md:text-5xl mb-6">قصة عتيق</h2>
-            <p className="font-sans text-xs tracking-widest uppercase text-background/60 mb-12">The Story of Ateeq</p>
-            
-            <div className="space-y-8 font-serif text-lg md:text-xl leading-relaxed text-background/90 text-center">
-              <p>
-                نحن لا نبيع مجرد أشياء، بل نجمع شظايا الزمن. كل قطعة في مجموعتنا تم اختيارها بعناية لتروي فصلاً من قصة الفن والحرفية المصرية عبر العصور.
-              </p>
-              <p className="font-sans text-sm md:text-base text-background/70 font-light tracking-wide leading-loose">
-                We do not simply sell objects; we gather fragments of time. Every piece in our collection has been carefully selected to tell a chapter in the story of Egyptian art and craftsmanship through the ages.
-              </p>
-            </div>
-            
-            <div className="w-[1px] h-16 bg-background/20 mt-16"></div>
+          <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
+            <Logo variant="light" size="md" className="mb-12" />
+            <h2 className="font-serif text-3xl md:text-4xl mb-12 text-background">{t.story_title}</h2>
+            <p className="font-serif text-lg md:text-xl leading-relaxed text-background/85 text-center max-w-2xl">
+              {t.story_body}
+            </p>
+            <div className="w-8 h-[1px] bg-background/20 mt-16"></div>
           </div>
         </div>
       </section>

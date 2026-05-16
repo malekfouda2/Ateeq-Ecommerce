@@ -1,6 +1,6 @@
 # Ateeq — عتيق
 
-A premium ecommerce website for Ateeq, an Egypt-based antiques and heritage objects brand. Sells curated Egyptian heritage pieces — brass, ceramics, woodwork, coins, textiles, and calligraphy art — exclusively to customers in Egypt.
+A premium ecommerce website for Ateeq, an Egypt-based antiques and vintage homeware brand. Sells curated antique plates, mugs, tableware, decorative objects, brass pieces, ceramics, textiles, and similar vintage/heritage home pieces — exclusively to customers in Egypt.
 
 ## Run & Operate
 
@@ -29,36 +29,43 @@ A premium ecommerce website for Ateeq, an Egypt-based antiques and heritage obje
 - **API routes**: `artifacts/api-server/src/routes/` (products, categories, store, cart, orders)
 - **Frontend pages**: `artifacts/ateeq/src/pages/`
 - **Theme/CSS**: `artifacts/ateeq/src/index.css`
+- **Language context**: `artifacts/ateeq/src/contexts/language.tsx` — EN/AR toggle, all UI translations
+- **Logo component**: `artifacts/ateeq/src/components/logo.tsx` — SVG wordmark, light/dark/size variants
 - **Product images**: `attached_assets/generated_images/` (served at `/api/assets/`)
 
 ## Architecture decisions
 
-- Arabic-first UI — Arabic text is the primary language, English is secondary. No RTL direction on the whole page; Arabic text renders correctly in LTR.
-- Session-based cart using a UUID stored in `localStorage` (key: `ateeq_session_id`) — no auth required for shopping.
+- **Language system**: Single-language display at a time (no bilingual mixing). Language context (`useLang()`) in `contexts/language.tsx` provides `t` (translations), `lang`, `toggle`, `isRTL`. Arabic is RTL (`dir="rtl"` on `<html>`), English is LTR. Stored in `localStorage` under `ateeq_lang`.
+- **Logo**: React component `<Logo>` in `components/logo.tsx` — renders عتيق / ATEEQ wordmark in Amiri + Inter. Props: `variant="default|light"`, `size="sm|md|lg|xl"`.
+- Session-based cart using a UUID stored in `localStorage` (key: `ateeq_session_id`) — no auth required.
 - Product images served as static files from `attached_assets/` via `/api/assets/` Express static middleware.
 - Prices stored as PostgreSQL `numeric(10,2)` and displayed in EGP.
 - Payment methods: cash on delivery and bank transfer (Egypt-appropriate, no payment gateway).
+- Static file path: `path.resolve(process.cwd(), '../../attached_assets')` — server runs from `artifacts/api-server/`.
 
 ## Product
 
-- **Homepage**: Full-screen hero with brand wordmark, featured products grid, brand story, category showcase
-- **Catalog** (`/catalog`): Filterable product grid with category sidebar and search
-- **Product Detail** (`/product/:id`): Editorial product photography, bilingual names/descriptions, heritage metadata (era, origin, material, condition, dimensions), Add to Cart
+- **Homepage**: Split hero (product image grid + wordmark + tagline), featured products grid, brand story section
+- **Catalog** (`/catalog`): Filterable product grid with category sidebar and search (single language)
+- **Product Detail** (`/product/:id`): Editorial product photography, single-language name/description, heritage metadata (era, origin, material, condition, dimensions), Add to Cart
 - **Cart** (`/cart`): Cart with quantity management
-- **Checkout** (`/checkout`): Egypt-specific checkout with all 27 governorates, cash on delivery / bank transfer payment
-- **Order Confirmation** (`/order-confirmation/:id`): Post-purchase confirmation in Arabic and English
+- **Checkout** (`/checkout`): Egypt-specific checkout with all 27 governorates (AR or EN labels per language), cash on delivery / bank transfer payment
+- **Order Confirmation** (`/order-confirmation/:id`): Post-purchase confirmation in selected language
 
 ## User preferences
 
 - Arabic-first branding: عتيق (primary) / ATEEQ (secondary)
+- General antiques & vintage homeware brand — NOT ancient Egyptian / pharaonic
 - Egypt-only, EGP currency
-- Museum boutique aesthetic — not a bazaar
+- Museum boutique aesthetic — quiet luxury, not a bazaar
+- Single language display at a time (no mixed bilingual)
 
 ## Gotchas
 
 - Run `pnpm --filter @workspace/api-spec run codegen` after any OpenAPI spec change before writing routes or frontend code.
-- The API server's static file serving path is `path.resolve(process.cwd(), '../../attached_assets')` — the server runs from `artifacts/api-server/`.
+- The `Order` type from the API does NOT have `paymentMethod` — use `order.status` to infer payment method.
 - Cart session ID must be passed as `sessionId` query param to `GET /api/cart` and in body for `POST /api/cart`.
+- All generated hooks (useGetCart, useGetProduct, etc.) require `queryKey` in the query options — always pass `queryKey: getGet*QueryKey(params)` alongside `enabled`.
 
 ## Pointers
 
