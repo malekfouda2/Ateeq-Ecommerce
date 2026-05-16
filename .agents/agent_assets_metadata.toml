@@ -1,0 +1,86 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "I_7x44ZvsqjCY4AAsAb1h"
+uri = "file://artifacts/ateeq/public/images/incense-burner.png"
+type = "image"
+title = "Brass incense burner"
+
+[[generated]]
+id = "iOwmXjuQvr6-moUkuufkl"
+uri = "file://artifacts/ateeq/public/images/ceramic-vase.png"
+type = "image"
+title = "Egyptian ceramic vase"
+
+[[generated]]
+id = "6A7XlFMMm3BsKK-5bAZ1O"
+uri = "file://artifacts/ateeq/public/images/coffee-pot.png"
+type = "image"
+title = "Vintage copper coffee pot"
+
+[[generated]]
+id = "8TyXNm-I0NBQI8a_tjMFB"
+uri = "file://artifacts/ateeq/public/images/wooden-box.png"
+type = "image"
+title = "Antique wooden box"
+
+[[generated]]
+id = "Q_dWePB2365YhAgEDyuoi"
+uri = "file://artifacts/ateeq/public/images/silver-coins.png"
+type = "image"
+title = "Old Egyptian silver coins"
+
+[[generated]]
+id = "n0tk8UWzP07qpMzjnT3Sa"
+uri = "file://artifacts/ateeq/public/images/calligraphy.png"
+type = "image"
+title = "Antique Arabic calligraphy artwork"
+
+[[generated]]
+id = "5tw3mL_QNem7mgJdETBd7"
+uri = "file://attached_assets/generated_images/vintage_copper_arabic_coffee_e598.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AwmHv-7VOd-a4Ta4P_iHI"
+uri = "file://attached_assets/generated_images/close_up_of_an_b32b.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "3g0e6hCoKcZuWVbf3hrda"
+uri = "file://attached_assets/generated_images/antique_hand_painted_egyptian_c42a.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Ar0HXeJFRzWXivyY2TV3b"
+uri = "file://attached_assets/generated_images/antique_ornate_egyptian_wooden_0600.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ojeM9IiVsGZaAA151fDdC"
+uri = "file://attached_assets/generated_images/collection_of_antique_ottoman_8e7f.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "EPA8KJ_cYD5PQEE9hfZCc"
+uri = "file://attached_assets/generated_images/framed_antique_arabic_calligraphy_cd68.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "QvgZJh2Di2y84xfQNL4go"
+uri = "file://attached_assets/generated_images/antique_egyptian_brass_oil_2bec.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "zGWlvRqVFCY8ZOfYoudaz"
+uri = "file://attached_assets/generated_images/vintage_hand_woven_egyptian_dbd3.png"
+type = "image"
+title = "generated_image"
